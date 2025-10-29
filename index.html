@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio No. 12 - recursosURL</title>
+    <style>
+        p {
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>JavaScript Promise Object</h1>
+    <h2>The then() Method</h2>
+
+    <p><b>Nombre del curso:</b> <span id="curso"></span></p>
+    <p><b>Tema:</b> <span id="tema"></span></p>
+    <p><b>Hora del Servidor:</b> <span id="hora"></span></p>
+
+    <script>
+        let myPromise = new Promise(function (correcto, incorrecto) {
+            let req = new XMLHttpRequest();
+            req.open('GET', "http://18.224.24.183/ejercicio12/index.php");
+            req.onload = function () {
+                if (req.status == 200) {
+                    correcto(req.response);
+                } else {
+                    incorrecto("Archivo no encontrado");
+                }
+            };
+            req.send();
+        });
+
+        function recursosURL(value) {
+            //converitr la cadena JSON a un objeto
+            let datos = JSON.parse(value);
+
+            document.getElementById("curso").textContent = datos.curso;
+            document.getElementById("tema").textContent = datos.tema;
+            document.getElementById("hora").textContent = datos.serverTime;
+        }
+
+        myPromise.then(
+            function (value) { recursosURL(value); },
+            function (error) { recursosURL(arror); }
+        );
+    </script>
+</body>
+
+</html>
